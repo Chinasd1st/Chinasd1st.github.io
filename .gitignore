@@ -17,3 +17,4 @@ src/post/2026/10/WikiComponentTest.md
 
 # 构建期由 config.ts 的 onPrepared 生成（站内链接悬浮预览索引）
 src/.vuepress/public/previews.json
+src/post/2026/11/XinjiangruKyPandemic.md

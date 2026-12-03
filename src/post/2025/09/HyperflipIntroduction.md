@@ -21,6 +21,13 @@ description: Dariacore / Hyperflip 是什么？探究这一新兴曲风的起源
 
 > 封面：<https://x.com/lostfrognet/status/2032804315317035392?s=20>
 
+::: navbox DCHF专题
+
+- [Dariacore/Hyperflip：Hyperpop 的分支，2020s以来的新兴曲风](/post/2025/09/HyperflipIntroduction.md)
+- [（续）Dariacore/Hyperflip：Hyperpop 的分支，2020s以来的新兴曲风](/post/2026/12/HyperflipIntroduction2.md)
+
+:::
+
 ~~Hyperpop高能回，豆筋音乐曲师献给耳疾患者的一封情书。~~
 
 :::info
