@@ -35,9 +35,6 @@
 					@load="onCoverLoad"
 					@error="onCoverError"
 				/>
-				<span v-if="isPlaying" class="vp-meting__cover-eq" aria-hidden="true">
-					<i /><i /><i />
-				</span>
 			</div>
 
 			<div class="vp-meting__body">
@@ -1317,20 +1314,6 @@ function writeStorage(key: string, value: string): void {
 	}
 }
 
-.vp-meting__cover-eq {
-	position: absolute;
-	right: 10px;
-	bottom: 10px;
-	z-index: 2;
-	display: inline-flex;
-	gap: 2px;
-	align-items: flex-end;
-	height: 20px;
-	padding: 4px 8px;
-	background: rgb(0 0 0 / 55%);
-	border-radius: 999px;
-}
-
 .vp-meting__eq {
 	display: inline-flex;
 	gap: 2px;
@@ -1362,16 +1345,6 @@ function writeStorage(key: string, value: string): void {
 			animation-delay: -0.35s;
 		}
 	}
-}
-
-.vp-meting__cover-eq .vp-meting__eq,
-.vp-meting__cover-eq i {
-	color: #fff;
-	background: #fff;
-}
-
-.vp-meting__cover-eq .vp-meting__eq {
-	background: transparent;
 }
 
 .vp-meting__body {
