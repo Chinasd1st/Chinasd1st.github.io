@@ -196,8 +196,6 @@ export default hopeTheme({
 			components: [
 				"Badge",
 				"VPCard",
-				"VidStack",
-				"BiliBili",
 				"PDF",
 				"SiteInfo",
 			],
