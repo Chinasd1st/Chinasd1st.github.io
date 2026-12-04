@@ -59,11 +59,13 @@ curren 即 icesawder 也是日本 Hyperflip 圈子中相对活跃的存在，同
 
 上文提到ネギャイベ2上momone&curren首次同台登场，5个月后的暴力的にカワイイ（暴カワ）两人再次以这一名义演出。12月，E.O.U 在 Boiler Room Tokyo 公开播放了 curren 的 worldwidesuperstar。这首 Hyperflip 作品在演出中出现后，视频的广泛传播使它获得了前所未有的关注。
 
+YouTube：E.O.U | Boiler Room Tokyo: Tohji Presents u-ha: 16:10处。
+
 <YouTubePlayer src="https://www.youtube.com/watch?v=ZiHP6CNKNZ4&t=970" />
 
 然而这一爆火反而遮蔽了icesawder这一活动主名义，“既然会变成噪音，不如就停掉吧”（ノイズになるくらいならやめちゃおうってなって解散になりましたね。），于是curren便在バビフェス后停止更新了自己的SoundCloud（实则在2026年又更新了）。鉴于curren此前一直匿名活动，身份的主动暴露让更多人知道“诶原来卡莲就是icesawder”，也完成了对curren这一身份喧宾夺主现象的终结。
 
-现在，momone&curren这一名义的活动已经停止，包括momone，curren的活动频率也大幅减少。
+现在，momone&curren这一名义的活动，包括momone，curren的活动频率也大幅减少。
 
 ### negimiso / Vega
 
