@@ -30,7 +30,7 @@ category:
 
 ## Bilibili component test
 
-<BiliBili bvid="BV1vr3Ez4EeB" />
+<BiliBiliEmbed bvid="BV1vr3Ez4EeB" />
 
 ## aplayer + Meting.js test
 

@@ -380,7 +380,7 @@ duang
 此处的视频不具有时效性，无法及时更新。
 20251130更新：恢复此处视频展示
 
-<VidStack
+<VideoPlayer
     src="/videos/Poems_23_11_19_web.mp4"
 />
 

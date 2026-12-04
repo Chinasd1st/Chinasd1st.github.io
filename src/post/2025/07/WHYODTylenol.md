@@ -20,7 +20,7 @@ cover: /img/Cover/2025.7.22/cover.webp
 
 视频（2025.11.3）：
 
-<VidStack
+<VideoPlayer
     src="/videos/2025.7.22/whyod_h265_720p_512kbps.mp4"
 />
 

@@ -14,7 +14,7 @@ cover: /img/Cover/2024.12.2/cover.webp
 
 [♿道理不慎将冰棍掉落，却反咬一口老理？♿(BV1qH6KYWEXw)](https://www.bilibili.com/video/BV1qH6KYWEXw/)
 
-<BiliBili bvid="BV1qH6KYWEXw" />
+<BiliBiliEmbed bvid="BV1qH6KYWEXw" />
 
 ## 汇总：对2024年文理联赛的一切态度
 

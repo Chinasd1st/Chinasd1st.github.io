@@ -107,7 +107,7 @@ ylg一时兴起写的文章望请海涵，，
 
 2024年8月28日，曲师 MIDy 在 [Niconico](https://www.nicovideo.jp/watch/sm44030710) 和 [YouTube](https://www.youtube.com/watch?v=Gov2u6LAuIU) 上投稿了CarCrash'n'Siren feat.カゼヒキβ ゲキヤクβ（Track 44）的MV。该曲歌词与MV颇具“电波系”风格，其中“音の雲”被网友解读为指代音乐流媒体平台 SoundCloud ，反映了 Dariacore 社群围绕该平台展开创作活动的现象。[^4]
 
-<BiliBili bvid="BV1hRsKeoEwd" />
+<BiliBiliEmbed bvid="BV1hRsKeoEwd" />
 
 <Meting mid="2150484363" type="song" api="https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&auth=:auth&r=:r"/>
 
@@ -177,7 +177,7 @@ ylg一时兴起写的文章望请海涵，，
 
 2025年8月22日，**purini** 在[Niconico](https://www.nicovideo.jp/watch/sm45308123)投稿 ボカコレ2025夏TOP100ランキング 参加曲 **md(ay)² feat. 花隈千冬**，次日将视频投稿至[YouTube](https://www.youtube.com/watch?v=rAiqk7E8TKI)。结合歌词可知，曲名 **md(ay)²** 实际上代表“Mayday”，即国际上通用的无线电求救信号。[^9]
 
-<BiliBili bvid="BV1PheJzYEh5" />
+<BiliBiliEmbed bvid="BV1PheJzYEh5" />
 
 <Meting mid="2707039286" type="song" api="https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&auth=:auth&r=:r"/>
 
@@ -189,15 +189,15 @@ ylg一时兴起写的文章望请海涵，，
 
 2026年3月3日，DJ Raisei发布了Hyperflip作品 **REMEMBER MAZE / 天乃おつげ＆DJ Raisei**，奏担任了这首曲目的映像制作。
 
-<BiliBili bvid="BV1h1fiBeEJA" />
+<BiliBiliEmbed bvid="BV1h1fiBeEJA" />
 
-<BiliBili bvid="BV1VVPFzEEhH" />
+<BiliBiliEmbed bvid="BV1VVPFzEEhH" />
 
 ## 线下活动
 
 2024年5月4日，LFP 在东京中野区 Heavysick ZERO 举办 CAR CRASH & SIREN 线下 DJ live 活动。
 
-<BiliBili bvid="BV1t11DY5EFs" />
+<BiliBiliEmbed bvid="BV1t11DY5EFs" />
 
 2025年10月18日，LFP 在大阪市中央区的 club JOULE 举办 Car Crash & Siren OSAKA 线下 DJ live 活动。
 
@@ -219,7 +219,7 @@ ylg一时兴起写的文章望请海涵，，
 
 ### 对いただきバベル (Prod. ケンモチヒデフミ)的大量采样
 
-<BiliBili bvid="BV1Zf4y1q7Q3" />
+<BiliBiliEmbed bvid="BV1Zf4y1q7Q3" />
 
 这一首歌几乎可以被称为 Dariacore 制作者最频繁采样的一首曲子，在许多 Daria 作品中都可以发现这首歌的身影。
 

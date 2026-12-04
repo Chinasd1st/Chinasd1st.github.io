@@ -30,7 +30,7 @@ cover: /img/Cover/2025.11.12/cover.webp
 
 *Just Enjoy Your DOUJiN LiFE.*
 
-<BiliBili bvid="BV1QQAZzCEXK" />
+<BiliBiliEmbed bvid="BV1QQAZzCEXK" />
 
 [[toc]]
 

@@ -206,7 +206,7 @@ woAiDaHongShi(); // 调用函数
 
 ### 视频_0
 
-<VidStack
+<VideoPlayer
     src="/videos/news/2023_11_26/2023_11_26_hongshi.mp4"
 />
 
@@ -275,7 +275,7 @@ woAiDaHongShi(); // 调用函数
 
 ### 视频_1
 
-<VidStack
+<VideoPlayer
     src="/videos/news/2023_12_02/feichengwurao.mp4"
 />
 
@@ -287,7 +287,7 @@ woAiDaHongShi(); // 调用函数
 
 本视频录制时本人感冒初愈，若有影响观感之处还请见谅。
 
-<VidStack
+<VideoPlayer
     src="/videos/news/2023_12_16/jiaobian.mp4"
 />
 
@@ -340,6 +340,6 @@ Forked from <https://github.com/ldcivan/BA_logo>
 
 如下
 
-<VidStack
+<VideoPlayer
     src="/videos/news/2025_01_12/video_20250112_145343.mp4"
 />
