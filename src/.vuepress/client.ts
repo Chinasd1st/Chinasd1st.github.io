@@ -1,4 +1,8 @@
 import { defineClientConfig } from "vuepress/client";
+import "@fontsource-variable/cascadia-code";
+import "@fontsource-variable/google-sans-flex";
+import "@fontsource-variable/noto-sans-jp";
+import "@fontsource-variable/noto-sans-sc";
 import FootnoteTooltip from "./components/FootnoteTooltip.vue";
 import MetingPlayer from "./components/MetingPlayer.vue";
 import PagePreview from "./components/PagePreview.vue";

@@ -5,35 +5,9 @@
 // 发帖时段 × 星期热力图（表格 + 背景色分级）
 @use "./heatmap.scss";
 
-/* TorusPro Regular – 400 */
-@font-face {
-  font-family: "TorusPro";
-  src: url("/assets/fonts/TorusPro-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* TorusPro SemiBold – 600 */
-@font-face {
-  font-family: "TorusPro";
-  src: url("/assets/fonts/TorusPro-SemiBold.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* TorusPro Bold – 700 */
-@font-face {
-  font-family: "TorusPro";
-  src: url("/assets/fonts/TorusPro-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
 .vp-badge {
   font-weight: 600 !important;
-  font-family: "TorusPro", "Noto Sans JP", sans-serif;
+  font-family: "Google Sans Flex Variable", "Noto Sans JP Variable", sans-serif;
 }
 a {
   font-weight: 600 !important;     // SemiBold

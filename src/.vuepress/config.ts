@@ -128,25 +128,7 @@ export default defineUserConfig({
 				content: "ca-pub-9628474942792036",
 			},
 		],
-		["link", { rel: "preconnect", href: "https://fonts.googleapis.com" }],
-		[
-			"link",
-			{ rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
-		],
-		[
-			"link",
-			{
-				href: "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900&display=swap",
-				rel: "stylesheet",
-			},
-		],
-		[
-			"link",
-			{
-				href: "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap",
-				rel: "stylesheet",
-			},
-		],
+		// 字体通过 @fontsource-variable/* npm 包在 client.ts 中引入（构建期打包，走本站 CDN）
 		// Meting 播放器：提前建立 injahow API 连接，封面 CDN 提前解析。
 		// 首个播放器的元数据请求、封面 302 解析与图片加载都能少一次 DNS/TLS 往返。
 		["link", { rel: "preconnect", href: "https://api.injahow.cn", crossorigin: "" }],
@@ -161,13 +143,6 @@ export default defineUserConfig({
 				"data-website-id": "0775eaf8-19ed-4d8b-ae56-c62a750e0691",
 				"data-exclude-hash": "true", // ← 核心属性
 				"data-auto-track": "true",
-			},
-		],
-		[
-			"link",
-			{
-				rel: "stylesheet",
-				href: "https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@5.2.3/index.min.css",
 			},
 		],
 	],

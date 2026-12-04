@@ -1,26 +1,26 @@
 // you can change colors here
-$vp-font: '"TorusPro", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
-$vp-font-heading: '"TorusPro", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+$vp-font: '"Google Sans Flex Variable", "Noto Sans SC Variable", system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+$vp-font-heading: '"Google Sans Flex Variable", "Noto Sans SC Variable", system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
 $font-weight-heading: 600 !default;
-$vp-font-mono: '"Cascadia Code", consolas, monaco, "Andale Mono", "Ubuntu Mono", monospace, "Noto Sans SC"';
-$code-font-family: '"Cascadia Code", consolas, monaco, "Andale Mono", "Ubuntu Mono", monospace, "Noto Sans SC"';
+$vp-font-mono: '"Cascadia Code Variable", consolas, monaco, "Andale Mono", "Ubuntu Mono", monospace, "Noto Sans SC Variable"';
+$code-font-family: '"Cascadia Code Variable", consolas, monaco, "Andale Mono", "Ubuntu Mono", monospace, "Noto Sans SC Variable"';
 
 
 .theme-container.lang-ja div#markdown-content {
-  font-family: "TorusPro", "Noto Sans JP", "Noto Sans SC", sans-serif;
-  // --vp-font-heading: "TorusPro", "Noto Sans JP", "Noto Sans SC", sans-serif;
+  font-family: "Google Sans Flex Variable", "Noto Sans JP Variable", "Noto Sans SC Variable", sans-serif;
+  // --vp-font-heading: "Google Sans Flex Variable", "Noto Sans JP Variable", "Noto Sans SC Variable", sans-serif;
 }
 
 div.code-block-title-bar span {
-  font-family: "Cascadia Code", consolas, monaco, "Andale Mono", "Ubuntu Mono", monospace !important;
+  font-family: "Cascadia Code Variable", consolas, monaco, "Andale Mono", "Ubuntu Mono", monospace !important;
 }
 
 .vp-code-tab-nav {
-  font-family: "Cascadia Code", "Noto Sans SC";
+  font-family: "Cascadia Code Variable", "Noto Sans SC Variable";
 }
 
 code[class*=language-],
 pre[class*=language-] {
-  font-family: "Cascadia Code", consolas, monaco, "Andale Mono", "Ubuntu Mono", monospace, "Noto Sans SC" !important;
+  font-family: "Cascadia Code Variable", consolas, monaco, "Andale Mono", "Ubuntu Mono", monospace, "Noto Sans SC Variable" !important;
   line-height: var(--code-line-height) !important;
 }
