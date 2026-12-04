@@ -1,5 +1,6 @@
 import { clarityAnalyticsPlugin } from "@vuepress/plugin-clarity-analytics";
 import { llmsPlugin } from "@vuepress/plugin-llms";
+import { mediaPlugin } from "@vuepress/plugin-media";
 import dotenv from "dotenv";
 import { writeFile } from "node:fs/promises";
 import { defineUserConfig } from "vuepress";
@@ -176,6 +177,12 @@ export default defineUserConfig({
 	plugins: [
 		llmsPlugin({
 			// 选项
+		}),
+		// Video.js 10 播放器（替代已弃用的 VidStack）+ B 站嵌入
+		mediaPlugin({
+			videojs: true,
+			videojsProviders: ["youtube"],
+			embeds: ["bilibili"],
 		}),
 		/* umamiAnalyticsPlugin({
 	  id: "0775eaf8-19ed-4d8b-ae56-c62a750e0691",
