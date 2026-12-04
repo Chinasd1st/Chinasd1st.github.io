@@ -151,6 +151,15 @@ export default hopeTheme({
 
 		slimsearch: {},
 
+		// Video.js 10 播放器（替代已弃用的 VidStack）+ YouTube / B 站嵌入 + PDF
+		// 必须通过主题的 plugins.media 配置：直接在 config.ts 注册会被 theme-hope 拒绝
+		media: {
+			videojs: true,
+			videojsProviders: ["youtube"],
+			embeds: ["bilibili"],
+			pdf: true,
+		},
+
 		blog: {},
 
 		feed: {
@@ -196,7 +205,6 @@ export default hopeTheme({
 			components: [
 				"Badge",
 				"VPCard",
-				"PDF",
 				"SiteInfo",
 			],
 		},
