@@ -45,9 +45,10 @@ jobs:
           bash <(curl -sSf https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash) 1.7.12
           ./actionlint -color
 
+      # 版本由 package.json 的 packageManager 字段提供；此处再写 version 会触发
+      # "Multiple versions of pnpm specified" 错误（ERR_PNPM_BAD_PM_VERSION）。
       - uses: pnpm/action-setup@v6
         with:
-          version: 11
           run_install: false
 
       - uses: actions/setup-node@v6

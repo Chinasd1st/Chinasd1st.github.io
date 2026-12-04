@@ -37,9 +37,10 @@ jobs:
 
       # run_install: false —— 默认行为会自行跑一次依赖安装，与下面的显式安装重复；
       # 关掉后这一步只负责放置 pnpm 本身（实测可省约 9s）。
+      # 版本由 package.json 的 packageManager 字段提供；此处再写 version 会触发
+      # "Multiple versions of pnpm specified" 错误（ERR_PNPM_BAD_PM_VERSION）。
       - uses: pnpm/action-setup@v6
         with:
-          version: 11
           run_install: false
 
       - uses: actions/setup-node@v6
