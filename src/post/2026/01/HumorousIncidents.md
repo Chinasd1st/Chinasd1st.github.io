@@ -149,4 +149,4 @@ K仍在笑，笑意未减，也没有再补充什么，只是让这一来一回�
 ## pdf
 
 下方提供本文的[pdf版本](https://silentnrtx.top/PDF/桐高幽默事件.pdf)：
-<PDF url="//silentnrtx.top/PDF/桐高幽默事件.pdf" />
+<PDFViewer src="//silentnrtx.top/PDF/桐高幽默事件.pdf" />
