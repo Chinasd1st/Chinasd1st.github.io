@@ -107,23 +107,6 @@ export default defineUserConfig({
 				src: "https://events.vercount.one/js",
 			},
 		],
-		// Google AdSense（自动广告 + 站点所有权验证）
-		// ads.txt 见 src/.vuepress/public/ads.txt，AdSense 后台会检查它是否存在
-		[
-			"script",
-			{
-				async: true,
-				src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9628474942792036",
-				crossorigin: "anonymous",
-			},
-		],
-		[
-			"meta",
-			{
-				name: "google-adsense-account",
-				content: "ca-pub-9628474942792036",
-			},
-		],
 		// 字体通过 @fontsource-variable/* npm 包在 client.ts 中引入（构建期打包，走本站 CDN）
 		// Meting 播放器：提前建立 injahow API 连接，封面 CDN 提前解析。
 		// 首个播放器的元数据请求、封面 302 解析与图片加载都能少一次 DNS/TLS 往返。
