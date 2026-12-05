@@ -145,6 +145,19 @@ export default hopeTheme({
 
 	// 在这里配置主题提供的插件
 	plugins: {
+		// 关闭「滚动时自动把当前小标题写进 URL hash」。
+		//
+		// 为什么必须关：VuePress 从 rc.32 起不再使用 router.options.scrollBehavior，
+		// 改为 vue-router/experimental 的 ScrollRestoration（见 @vuepress/client 的
+		// useScrollRestoration）。而 @vuepress/plugin-active-header-links 仍是旧实现：
+		// 它先把 router.options.scrollBehavior 置空、再 router.replace 到小标题 hash，
+		// 指望这样不会滚动。这个开关在新版里已经失效，于是每次 hash 变化都会触发
+		// ScrollRestoration 滚到该小标题：滚动页面时视口被反复吸回标题行；当两个
+		// 小标题相邻时会互相抢 hash，表现为页面在两个锚点之间来回跳。
+		//
+		// 关闭后 URL hash 只在点击目录/锚点时变化，滚动不再改动 hash，也就不会跳。
+		activeHeaderLinks: false,
+
 		watermark: {
 			enabled: false, // 必须开启插件，否则 frontmatter 无效
 		},
