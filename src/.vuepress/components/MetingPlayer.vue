@@ -29,8 +29,7 @@
 					:class="{ 'is-ready': coverReady }"
 					:src="coverUrl"
 					:alt="displayTitle + ' 封面'"
-					loading="eager"
-					fetchpriority="high"
+					loading="lazy"
 					decoding="async"
 					@load="onCoverLoad"
 					@error="onCoverError"
@@ -330,12 +329,25 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import {
+	bindDocumentPlay,
+	coverCache,
+	DEFAULT_API,
+	dropTrackCache,
+	type PlayerInstance,
+	readTrackCache,
+	registry,
+	rememberCover,
+	SESSION_BUST,
+	type Track,
+	writeTrackCache,
+} from "./meting-shared";
 
 /**
  * MetingPlayer —— 站内 Meting 播放器（替代 APlayer）
  *
  * 设计目标：
- * 1. 封面优先：大尺寸封面 + 封面取色模糊背景，识别度远高于 APlayer 的 66px 小图；
+ * 1. 封面优先：大尺寸封面，识别度远高于 APlayer 的 66px 小图；
  * 2. 与主题一致：全部颜色取 var(--vp-c-*)，明暗主题、强调色自动跟随；
  * 3. 不拖慢长文：只有滚动到附近才请求 Meting API，多播放器共享请求缓存；
  * 4. 功能不缩水：进度/音量、上一首/下一首、播放列表、LRC 歌词（同步高亮 + 点击跳转）；
@@ -355,27 +367,10 @@ interface MetingEntry {
 	auto?: string;
 }
 
-interface Track {
-	name: string;
-	artist: string;
-	url: string;
-	cover: string;
-	lrc: string;
-	server: string;
-}
-
 interface LyricLine {
 	time: number;
 	text: string;
 }
-
-const DEFAULT_API = "https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&auth=:auth&r=:r";
-/** 同一次页面会话固定，既保留 :r 的缓存破坏语义，又让多播放器命中同一份缓存 */
-const SESSION_BUST = Math.random().toString(36).slice(2, 8);
-/** 页面内所有播放器实例，用于互斥播放 */
-const registry = new Set<{ pause: () => void }>();
-/** Meting API 请求缓存：url → tracks */
-const trackCache = new Map<string, Promise<Track[]>>();
 
 const props = withDefaults(
 	defineProps<{
@@ -477,9 +472,8 @@ const isMuted = computed(() => muted.value || volume.value === 0);
 const wantsAutoplay = computed(() => asBool(props.autoplay, false));
 const isMutex = computed(() => asBool(props.mutex, true));
 
-const hue = computed(() => hashHue(currentTrack.value?.name || props.mid || "meting"));
 const rootStyle = computed<Record<string, string>>(() => {
-	const style: Record<string, string> = { "--mp-hue": String(hue.value) };
+	const style: Record<string, string> = {};
 	if (props.theme) style["--mp-accent"] = props.theme;
 	return style;
 });
@@ -513,7 +507,11 @@ const metingEntries = computed<MetingEntry[]>(() => {
 let loadToken = 0;
 let observer: IntersectionObserver | null = null;
 let preloadObserver: IntersectionObserver | null = null;
-const instance = { pause: (): void => void audioEl.value?.pause() };
+const instance: PlayerInstance = {
+	pause: (): void => void audioEl.value?.pause(),
+	audio: () => audioEl.value,
+	mutex: () => isMutex.value,
+};
 
 async function loadTracks(): Promise<void> {
 	if (state.value === "loading" || state.value === "ready") return;
@@ -550,14 +548,14 @@ function fetchEntry(entry: MetingEntry): Promise<Track[]> {
 	const url = buildApiUrl(entry);
 	if (!url) return Promise.reject(new Error("无效的 Meting 参数"));
 
-	const cached = trackCache.get(url);
+	const cached = readTrackCache(url);
 	if (cached) return cached;
 
 	const task = requestTracks(url, entry.server || props.server).catch((error: unknown) => {
-		trackCache.delete(url);
+		dropTrackCache(url);
 		throw error;
 	});
-	trackCache.set(url, task);
+	writeTrackCache(url, task);
 	return task;
 }
 
@@ -634,15 +632,6 @@ function pauseOtherMedia(): void {
 	}
 }
 
-/** 其他 <audio>/<video> 开始播放时，暂停自己（含文章内的 VidStack 视频） */
-function onDocumentPlay(event: Event): void {
-	if (!isMutex.value) return;
-	const target = event.target;
-	if (!(target instanceof HTMLMediaElement)) return;
-	if (target === audioEl.value) return;
-	audioEl.value?.pause();
-}
-
 /** 进入视口 / 悬停 / 聚焦时才真正下载音频，避免长文一次性预载几十首 */
 function upgradePreload(): void {
 	audioPreload.value = "auto";
@@ -663,6 +652,16 @@ async function playCurrent(): Promise<void> {
 	if (!el || !currentTrack.value) return;
 	pauseOtherMedia();
 	applyAudioSettings();
+	// 媒体加载失败后 play() 不会重新发起请求，必须先 load() 重置，
+	// 否则界面上写着“点击播放重试”却永远重试不了。
+	if (el.error || audioError.value) {
+		audioError.value = false;
+		try {
+			el.load();
+		} catch {
+			// src 尚未就绪时忽略
+		}
+	}
 	try {
 		await el.play();
 	} catch (error) {
@@ -1003,7 +1002,7 @@ onMounted(() => {
 	applyAudioSettings();
 
 	registry.add(instance);
-	document.addEventListener("play", onDocumentPlay, true);
+	bindDocumentPlay();
 
 	if (typeof IntersectionObserver === "undefined" || !rootEl.value) {
 		upgradePreload();
@@ -1043,7 +1042,6 @@ onBeforeUnmount(() => {
 	observer = null;
 	preloadObserver?.disconnect();
 	preloadObserver = null;
-	document.removeEventListener("play", onDocumentPlay, true);
 	registry.delete(instance);
 	audioEl.value?.pause();
 });
@@ -1061,14 +1059,14 @@ function normalizeTracks(payload: unknown, fallbackServer: string): Track[] {
 	for (const raw of rawList) {
 		if (!raw || typeof raw !== "object") continue;
 		const item = raw as Record<string, unknown>;
-		const url = toText(item.url);
-		if (!/^https?:\/\//i.test(url)) continue;
+		const url = httpUrl(item.url);
+		if (!url) continue;
 		result.push({
 			name: toText(item.name ?? item.title) || "未知曲目",
 			artist: toText(item.artist ?? item.author ?? item.artists) || "未知艺术家",
 			url,
-			cover: highResCover(toText(item.cover ?? item.pic)),
-			lrc: toText(item.lrc ?? item.lyric),
+			cover: highResCover(httpUrl(item.cover ?? item.pic)),
+			lrc: httpUrl(item.lrc ?? item.lyric),
 			server: toText(item.server) || fallbackServer,
 		});
 	}
@@ -1077,6 +1075,9 @@ function normalizeTracks(payload: unknown, fallbackServer: string): Track[] {
 
 /** 跟随 injahow 的 pic 302，拿到 NetEase 原图地址后再提升分辨率 */
 async function resolveInjahowCover(url: string): Promise<string> {
+	const cached = coverCache.get(url);
+	if (cached) return cached;
+
 	const controller = new AbortController();
 	const timer = setTimeout(() => controller.abort(), 4000);
 	try {
@@ -1087,7 +1088,9 @@ async function resolveInjahowCover(url: string): Promise<string> {
 			signal: controller.signal,
 		});
 		if (!response.ok || !response.url) return "";
-		return highResCover(response.url);
+		const resolved = highResCover(response.url);
+		rememberCover(url, resolved);
+		return resolved;
 	} catch {
 		return "";
 	} finally {
@@ -1178,6 +1181,12 @@ function toText(value: unknown): string {
 		.trim();
 }
 
+/** 只接受 http(s) 绝对地址，避免把 javascript:/data: 之类塞进 src 或 fetch */
+function httpUrl(value: unknown): string {
+	const text = toText(value);
+	return /^https?:\/\//i.test(text) ? text : "";
+}
+
 function toNumber(value: number | string | undefined, fallback: number): number {
 	const parsed = typeof value === "number" ? value : Number(value);
 	return Number.isFinite(parsed) ? parsed : fallback;
@@ -1191,14 +1200,6 @@ function asBool(value: boolean | string | undefined, fallback: boolean): boolean
 
 function clamp(value: number, min: number, max: number): number {
 	return Math.min(max, Math.max(min, value));
-}
-
-function hashHue(text: string): number {
-	let hash = 0;
-	for (let index = 0; index < text.length; index++) {
-		hash = (hash * 31 + text.charCodeAt(index)) >>> 0;
-	}
-	return hash % 360;
 }
 
 function formatTime(seconds: number): string {
@@ -1238,7 +1239,6 @@ function writeStorage(key: string, value: string): void {
 	--mp-accent-strong: var(--vp-c-accent-hover, #0d8df2);
 	--mp-radius: 12px;
 	--mp-cover-size: clamp(104px, 16cqw, 128px);
-	--mp-hue: 210;
 
 	container-name: vp-meting;
 	container-type: inline-size;
@@ -1434,9 +1434,11 @@ function writeStorage(key: string, value: string): void {
 
 .vp-meting__slider-fill {
 	left: 0;
-	width: calc(var(--mp-ratio, 0) * (100% - var(--mp-thumb-half)));
+	width: calc(100% - var(--mp-thumb-half));
 	background: var(--mp-accent);
-	transition: width 0.1s linear;
+	transform-origin: left center;
+	transform: translateY(-50%) scaleX(var(--mp-ratio, 0));
+	transition: transform 0.1s linear;
 }
 
 .vp-meting__slider-thumb {
@@ -1450,9 +1452,7 @@ function writeStorage(key: string, value: string): void {
 	border-radius: 50%;
 	transform: translate(-50%, -50%);
 	pointer-events: none;
-	transition:
-		left 0.1s linear,
-		transform 0.15s ease;
+	transition: transform 0.15s ease;
 }
 
 .vp-meting__slider:hover .vp-meting__slider-thumb {
