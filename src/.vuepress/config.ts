@@ -1,6 +1,5 @@
 import { clarityAnalyticsPlugin } from "@vuepress/plugin-clarity-analytics";
 import { llmsPlugin } from "@vuepress/plugin-llms";
-import dotenv from "dotenv";
 import { writeFile } from "node:fs/promises";
 import { defineUserConfig } from "vuepress";
 // import { umamiAnalyticsPlugin } from '@vuepress/plugin-umami-analytics'
@@ -12,8 +11,6 @@ import { wikiMarkdownPlugin } from "./markdown-wiki.ts";
 
 // import navbar from "./navbar.js";
 // import sidebar from "./sidebar.js";
-
-dotenv.config({ path: ".env.local" });
 
 /**
  * 生成站内链接悬浮预览用的索引（public/previews.json）。

@@ -1,9 +1,6 @@
-import dotenv from "dotenv";
 import { hopeTheme } from "vuepress-theme-hope";
 import navbar from "./navbar.js";
 import sidebar from "./sidebar.js";
-
-dotenv.config({ path: ".env.local" });
 
 export default hopeTheme({
 	hostname: "https://silentnrtx.top",

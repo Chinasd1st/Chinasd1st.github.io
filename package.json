@@ -48,7 +48,6 @@
     "vuepress-theme-hope": "2.0.0-rc.111"
   },
   "dependencies": {
-    "dotenv": "^17.4.2",
     "vue-router": "^5.6.1"
   }
 }
