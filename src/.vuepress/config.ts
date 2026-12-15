@@ -1,4 +1,3 @@
-import { clarityAnalyticsPlugin } from "@vuepress/plugin-clarity-analytics";
 import { llmsPlugin } from "@vuepress/plugin-llms";
 import { writeFile } from "node:fs/promises";
 import { defineUserConfig } from "vuepress";
@@ -113,17 +112,9 @@ export default defineUserConfig({
 		["link", { rel: "preconnect", href: "https://api.injahow.cn", crossorigin: "" }],
 		["link", { rel: "dns-prefetch", href: "https://p1.music.126.net" }],
 		["link", { rel: "dns-prefetch", href: "https://p3.music.126.net" }],
-		[
-			"script",
-			{
-				defer: true,
-				async: true,
-				src: "https://cloud.umami.is/script.js",
-				"data-website-id": "0775eaf8-19ed-4d8b-ae56-c62a750e0691",
-				"data-exclude-hash": "true", // ← 核心属性
-				"data-auto-track": "true",
-			},
-		],
+		// Umami 不再写在这里：它和 Clarity 一起挪到 analytics.ts，等浏览器空闲或用户
+		// 首次交互后再注入（首屏少两个第三方脚本的下载与执行）。改动前请先看那个文件
+		// 顶部的取舍说明——统计会晚 1–4 秒开始采样。
 	],
 
 	base: "/",
@@ -137,9 +128,8 @@ export default defineUserConfig({
 	  id: "0775eaf8-19ed-4d8b-ae56-c62a750e0691",
 	  cache: true,
 	}),*/
-		clarityAnalyticsPlugin({
-			id: "w0s3h16l6o",
-		}),
+		// clarityAnalyticsPlugin 已移除：它在客户端 setup 阶段立刻插 <script>，
+		// 是水合后最重的一批任务。改为 analytics.ts 里空闲/首次交互后加载。
 	],
 
 	lang: "zh-CN",
