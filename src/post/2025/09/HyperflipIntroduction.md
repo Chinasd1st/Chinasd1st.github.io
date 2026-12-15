@@ -29,6 +29,13 @@ description: Dariacore / Hyperflip 是什么？探究这一新兴曲风的起源
 :::
 
 ~~Hyperpop高能回，豆筋音乐曲师献给耳疾患者的一封情书。~~
+:::warning
+
+**本文写于 2025 年 9 月，其中部分内容可能已过时。后续动态与未尽细节见续篇。**
+
+**[阅读续篇：（续）Dariacore/Hyperflip：Hyperpop 的分支，2020s以来的新兴曲风](/post/2026/12/HyperflipIntroduction2.md)**
+
+:::
 
 :::info
 
@@ -270,6 +277,8 @@ Hyperflip粉丝们在 Wplace 上用像素画的形式将 FASTFUSION 专辑曲绘
 
 - [【熟肉】从Dariacore到Hyperflip：一场互联网音乐运动的演变史](https://www.bilibili.com/video/BV1W2nuzvE4b/)
 - [【熟肉】简单介绍（一些）赛马娘主题Hyperflip制作人](https://www.bilibili.com/video/BV1qEm2BCE6z)
+
+**→[（续）Dariacore/Hyperflip：Hyperpop 的分支，2020s以来的新兴曲风](/post/2026/12/HyperflipIntroduction2.md)**
 
 [^1]: [Dariacore - Music genre - Rate Your Music](https://rateyourmusic.com/genre/dariacore/)  
 [^2]: [Digital swing: An interview with carbine](https://nobells.blog/carbine-interview/)  
